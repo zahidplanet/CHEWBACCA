@@ -1,0 +1,503 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* ============================================================================
+   CHEWBACCA — styled in the FLUXE Design System, Language 003 v2
+   Porcelain / Void · clay controls · glass information · one royal signal.
+
+   Tokens copied from FLUXE apps/web/app/globals.css (canonical source).
+   Components read ONLY --fx-* vars. Theme switches via data-theme on <html>
+   (boot script in app/layout.tsx: cookie → prefers-color-scheme → dusk rule).
+   ============================================================================ */
+
+@layer base {
+  :root {
+    /* ---- Surfaces ---- */
+    --fx-bg-grad: linear-gradient(180deg, #F7F6FA 0%, #F4F3F7 30%, #F0EEF6 100%);
+    --fx-hero-bg: radial-gradient(90% 110% at 50% 115%, #E9E4F6 0%, #F6F5FA 60%);
+    --fx-surface: #F4F3F7;      /* Porcelain — neumorphic base */
+    --fx-raised:  #FBFAFD;      /* raised card */
+    --fx-recessed:#E6E4EE;      /* Fog — pressed / wells */
+
+    /* ---- Ink ---- */
+    --fx-ink:   #16151D;
+    --fx-slate: #55525F;
+    --fx-muted: #8A87A0;
+    --fx-line:  rgba(22, 21, 29, 0.12);
+
+    /* ---- Signal (the only chroma) ---- */
+    --fx-caesar: #5B2DBE;
+    --fx-cobalt: #2E5BFF;
+    --fx-flux:   linear-gradient(120deg, #5B2DBE, #2E5BFF); /* max 1 per view */
+    --fx-success: #1FA36B;
+    --fx-danger: #C24F4F;
+
+    /* ---- Sanctioned gradients ---- */
+    --fx-grad-dawn:  linear-gradient(150deg, #F7F6FA, #E4DEF6);
+    --fx-grad-depth: linear-gradient(160deg, #2E5BFF, #171233);
+
+    /* ---- Physicality: clay ---- */
+    --fx-sh-dark:  rgba(82, 72, 125, 0.17);
+    --fx-sh-light: rgba(255, 255, 255, 0.95);
+    --fx-knob-grad: linear-gradient(145deg, #FAF9FC, #EBE8F2);
+    --fx-clay-raised: 9px 9px 24px var(--fx-sh-dark), -9px -9px 24px var(--fx-sh-light);
+    --fx-clay-raised-sm: 5px 5px 14px var(--fx-sh-dark), -5px -5px 14px var(--fx-sh-light);
+    --fx-clay-pressed: inset 5px 5px 10px var(--fx-sh-dark), inset -5px -5px 10px var(--fx-sh-light);
+
+    /* ---- Physicality: glass ---- */
+    --fx-glass-bg: rgba(255, 255, 255, 0.09);
+    --fx-glass-border: rgba(255, 255, 255, 0.22);
+    --fx-glass-blur: 18px;
+
+    /* ---- Type ---- */
+    --fx-font-display: 'Space Grotesk', system-ui, sans-serif;
+    --fx-font-mono: 'IBM Plex Mono', ui-monospace, monospace;
+    --fx-track-label: 0.26em;
+    --fx-track-wordmark: 0.30em;
+
+    /* ---- Motion (three tiers only) ---- */
+    --fx-t-micro: 180ms;
+    --fx-e-micro: cubic-bezier(0.34, 1.56, 0.64, 1);
+    --fx-t-panel: 640ms;
+    --fx-e-panel: cubic-bezier(0.22, 1, 0.36, 1);
+    --fx-t-scene: 1200ms;
+
+    /* ---- Radii & hit targets ---- */
+    --fx-r-card: 20px;
+    --fx-r-control: 14px;
+    --fx-r-field: 24px;
+    --fx-hit-min: 48px;
+
+    /* ---- RGB channel triplets (enable Tailwind /opacity modifiers) ---- */
+    --fx-ink-rgb: 22 21 29;
+    --fx-slate-rgb: 85 82 95;
+    --fx-muted-rgb: 138 135 160;
+    --fx-surface-rgb: 244 243 247;
+    --fx-raised-rgb: 251 250 253;
+    --fx-recessed-rgb: 230 228 238;
+    --fx-caesar-rgb: 91 45 190;
+    --fx-cobalt-rgb: 46 91 255;
+    --fx-success-rgb: 31 163 107;
+    --fx-danger-rgb: 194 79 79;
+  }
+
+  /* Dark = Void. Attribute set by the boot script; media query covers no-JS. */
+  [data-theme="dark"] {
+    --fx-bg-grad: linear-gradient(180deg, #0E0D15 0%, #0C0B12 30%, #0A0912 100%);
+    --fx-hero-bg: radial-gradient(90% 110% at 50% 115%, #1B1730 0%, #0F0E1A 60%);
+    --fx-surface: #15131E;
+    --fx-raised:  #1A1826;
+    --fx-recessed:#100E1B;
+
+    --fx-ink:   #F2F1F7;
+    --fx-slate: #A9A6BC;
+    --fx-muted: #716D8A;
+    --fx-line:  rgba(242, 241, 247, 0.12);
+
+    --fx-caesar: #9F7CFF;
+    --fx-cobalt: #5E8BFF;
+    --fx-flux:   linear-gradient(120deg, #9F7CFF, #5E8BFF);
+    --fx-danger: #E07878;
+
+    --fx-grad-dawn: linear-gradient(150deg, #1B1730, #0F0E1A);
+
+    --fx-sh-dark:  rgba(0, 0, 0, 0.55);
+    --fx-sh-light: rgba(255, 255, 255, 0.045);
+    --fx-knob-grad: linear-gradient(145deg, #1D1A2B, #121019);
+
+    --fx-ink-rgb: 242 241 247;
+    --fx-slate-rgb: 169 166 188;
+    --fx-muted-rgb: 113 109 138;
+    --fx-surface-rgb: 21 19 30;
+    --fx-raised-rgb: 26 24 38;
+    --fx-recessed-rgb: 16 14 27;
+    --fx-caesar-rgb: 159 124 255;
+    --fx-cobalt-rgb: 94 139 255;
+    --fx-danger-rgb: 224 120 120;
+  }
+
+  @media (prefers-color-scheme: dark) {
+    :root:not([data-theme="light"]):not([data-theme="dark"]) {
+      --fx-bg-grad: linear-gradient(180deg, #0E0D15 0%, #0C0B12 30%, #0A0912 100%);
+      --fx-hero-bg: radial-gradient(90% 110% at 50% 115%, #1B1730 0%, #0F0E1A 60%);
+      --fx-surface: #15131E;
+      --fx-raised:  #1A1826;
+      --fx-recessed:#100E1B;
+      --fx-ink:   #F2F1F7;
+      --fx-slate: #A9A6BC;
+      --fx-muted: #716D8A;
+      --fx-line:  rgba(242, 241, 247, 0.12);
+      --fx-caesar: #9F7CFF;
+      --fx-cobalt: #5E8BFF;
+      --fx-flux:   linear-gradient(120deg, #9F7CFF, #5E8BFF);
+      --fx-danger: #E07878;
+      --fx-grad-dawn: linear-gradient(150deg, #1B1730, #0F0E1A);
+      --fx-sh-dark:  rgba(0, 0, 0, 0.55);
+      --fx-sh-light: rgba(255, 255, 255, 0.045);
+      --fx-knob-grad: linear-gradient(145deg, #1D1A2B, #121019);
+
+      --fx-ink-rgb: 242 241 247;
+      --fx-slate-rgb: 169 166 188;
+      --fx-muted-rgb: 113 109 138;
+      --fx-surface-rgb: 21 19 30;
+      --fx-raised-rgb: 26 24 38;
+      --fx-recessed-rgb: 16 14 27;
+      --fx-caesar-rgb: 159 124 255;
+      --fx-cobalt-rgb: 94 139 255;
+      --fx-danger-rgb: 224 120 120;
+    }
+  }
+
+  html {
+    scroll-behavior: smooth;
+  }
+
+  body {
+    background: var(--fx-bg-grad);
+    background-attachment: fixed;
+    color: var(--fx-ink);
+    font-family: var(--fx-font-display);
+    font-weight: 400;
+    line-height: 1.6;
+    @apply antialiased;
+    font-feature-settings: "rlig" 1, "calt" 1;
+    transition: color 600ms ease;
+  }
+
+  ::selection {
+    background: color-mix(in srgb, var(--fx-caesar) 25%, transparent);
+  }
+
+  h1, h2, h3 {
+    font-family: var(--fx-font-display);
+    font-weight: 300;
+    letter-spacing: -0.01em;
+    color: var(--fx-ink);
+  }
+}
+
+@layer components {
+
+  /* ── Navigation: glass information bar ── */
+  .nav-glass {
+    background: color-mix(in srgb, var(--fx-surface) 82%, transparent);
+    backdrop-filter: blur(var(--fx-glass-blur)) saturate(1.15);
+    -webkit-backdrop-filter: blur(var(--fx-glass-blur)) saturate(1.15);
+    border-bottom: 1px solid var(--fx-line);
+    transition: background var(--fx-t-panel) var(--fx-e-panel);
+  }
+
+  /* ── Cards: information rises from the surface ── */
+  .glass-card {
+    position: relative;
+    border-radius: var(--fx-r-card);
+    background: var(--fx-raised);
+    border: 1px solid var(--fx-line);
+    box-shadow: var(--fx-clay-raised-sm);
+    transition:
+      background var(--fx-t-panel) var(--fx-e-panel),
+      box-shadow var(--fx-t-panel) var(--fx-e-panel),
+      border-color var(--fx-t-panel) var(--fx-e-panel);
+  }
+
+  .glass-card-elevated {
+    box-shadow: var(--fx-clay-raised);
+  }
+
+  .glass-card-interactive {
+    @apply glass-card cursor-pointer;
+    transition:
+      transform var(--fx-t-panel) var(--fx-e-panel),
+      box-shadow var(--fx-t-panel) var(--fx-e-panel),
+      border-color var(--fx-t-panel) var(--fx-e-panel);
+  }
+
+  .glass-card-interactive:hover {
+    transform: translateY(-2px);
+    border-color: color-mix(in srgb, var(--fx-caesar) 45%, var(--fx-line));
+    box-shadow: var(--fx-clay-raised);
+  }
+
+  /* True glass — information floating over a Depth field */
+  .fx-glass {
+    background: var(--fx-glass-bg);
+    border: 1px solid var(--fx-glass-border);
+    backdrop-filter: blur(var(--fx-glass-blur));
+    -webkit-backdrop-filter: blur(var(--fx-glass-blur));
+    border-radius: var(--fx-r-card);
+  }
+
+  /* ── Buttons: controls are clay ── */
+  .btn {
+    font-family: var(--fx-font-mono);
+    @apply inline-flex items-center justify-center gap-2 cursor-pointer;
+    font-size: 12px;
+    font-weight: 500;
+    text-transform: uppercase;
+    letter-spacing: 0.14em;
+    border: none;
+    min-height: var(--fx-hit-min);
+    border-radius: var(--fx-r-control);
+    transition:
+      transform var(--fx-t-micro) var(--fx-e-micro),
+      box-shadow var(--fx-t-micro) var(--fx-e-micro),
+      filter var(--fx-t-micro) var(--fx-e-micro);
+  }
+
+  /* The Flux action — the one control per view that changes the world */
+  .btn-primary {
+    @apply btn px-7 py-3;
+    background: var(--fx-flux);
+    color: #FFFFFF;
+    box-shadow: 0 6px 20px color-mix(in srgb, var(--fx-caesar) 30%, transparent);
+  }
+
+  .btn-primary:hover {
+    filter: brightness(1.06);
+    transform: translateY(-1px);
+  }
+
+  .btn-primary:active {
+    transform: translateY(0) scale(0.985);
+  }
+
+  /* Clay button — pushable */
+  .btn-secondary {
+    @apply btn px-7 py-3;
+    background: var(--fx-knob-grad);
+    color: var(--fx-slate);
+    box-shadow: var(--fx-clay-raised-sm);
+    border: 1px solid var(--fx-line);
+  }
+
+  .btn-secondary:hover {
+    color: var(--fx-ink);
+  }
+
+  .btn-secondary:active {
+    box-shadow: var(--fx-clay-pressed);
+    transform: scale(0.985);
+  }
+
+  .btn-ghost {
+    @apply btn px-7 py-3;
+    background: transparent;
+    border: 1px solid var(--fx-line);
+    color: var(--fx-muted);
+  }
+
+  .btn-ghost:hover {
+    color: var(--fx-ink);
+    border-color: var(--fx-muted);
+  }
+
+  /* ── Inputs: recessed wells (pressed clay) ── */
+  .glass-input {
+    @apply w-full px-4 py-3 outline-none;
+    background: var(--fx-recessed);
+    color: var(--fx-ink);
+    border: 1px solid transparent;
+    border-radius: var(--fx-r-control);
+    box-shadow: var(--fx-clay-pressed);
+    font-family: var(--fx-font-display);
+    font-size: 14px;
+    min-height: var(--fx-hit-min);
+    transition:
+      border-color var(--fx-t-micro) ease,
+      box-shadow var(--fx-t-micro) ease;
+  }
+
+  .glass-input:focus {
+    border-color: var(--fx-caesar);
+    box-shadow: var(--fx-clay-pressed), 0 0 0 3px color-mix(in srgb, var(--fx-caesar) 18%, transparent);
+  }
+
+  .glass-input::placeholder {
+    color: var(--fx-muted);
+  }
+
+  /* ── Ambient field ── */
+  .ambient-mesh {
+    background: var(--fx-hero-bg);
+  }
+
+  .noise-overlay::after {
+    content: "";
+    position: fixed;
+    inset: 0;
+    opacity: 0.012;
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+    pointer-events: none;
+    z-index: 9999;
+  }
+
+  /* ── FX idiom utilities ── */
+  .fx-label {
+    font-family: var(--fx-font-mono);
+    font-size: 10.5px;
+    text-transform: uppercase;
+    letter-spacing: var(--fx-track-label);
+    color: var(--fx-muted);
+  }
+
+  .fx-num {
+    font-family: var(--fx-font-mono);
+    font-variant-numeric: tabular-nums;
+  }
+
+  .fx-flux-text {
+    background: var(--fx-flux);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+  }
+
+  .fx-clay {
+    background: var(--fx-knob-grad);
+    border-radius: var(--fx-r-control);
+    box-shadow: var(--fx-clay-raised-sm);
+    border: 1px solid var(--fx-line);
+  }
+
+  .fx-clay-pressed {
+    background: var(--fx-recessed);
+    border-radius: var(--fx-r-control);
+    box-shadow: var(--fx-clay-pressed);
+  }
+
+  /* Live edge — listening in progress (signature pattern) */
+  .fx-live-edge {
+    position: relative;
+  }
+  .fx-live-edge::before {
+    content: "";
+    position: absolute;
+    inset: -1px;
+    border-radius: inherit;
+    padding: 1.5px;
+    background: conic-gradient(from var(--fx-edge-angle, 0deg),
+      var(--fx-cobalt), transparent 25%, transparent 75%, var(--fx-cobalt));
+    -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+    -webkit-mask-composite: xor;
+    mask-composite: exclude;
+    animation: fxEdgeRun 2.4s linear infinite;
+    pointer-events: none;
+  }
+
+  /* ── Status dots ── */
+  .status-active { background: var(--fx-success); }
+  .status-pending { background: var(--fx-cobalt); }
+  .status-alert { background: var(--fx-danger); }
+
+  /* ── CHEWBACCA: chat bubbles ── */
+  .chat-bubble-dog {
+    border-radius: var(--fx-r-card);
+    border-bottom-left-radius: 6px;
+    background: var(--fx-raised);
+    border: 1px solid var(--fx-line);
+    box-shadow: var(--fx-clay-raised-sm);
+  }
+
+  .chat-bubble-user {
+    border-radius: var(--fx-r-card);
+    border-bottom-right-radius: 6px;
+    background: var(--fx-recessed);
+    box-shadow: var(--fx-clay-pressed);
+  }
+
+  /* typing shimmer while a translation streams in */
+  .chat-typing-dot {
+    width: 6px;
+    height: 6px;
+    border-radius: 9999px;
+    background: var(--fx-muted);
+    animation: chewTyping 1.2s ease-in-out infinite;
+  }
+  .chat-typing-dot:nth-child(2) { animation-delay: 150ms; }
+  .chat-typing-dot:nth-child(3) { animation-delay: 300ms; }
+}
+
+/* ── Keyframes ── */
+@keyframes fadeInUp {
+  from { opacity: 0; transform: translateY(20px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+@keyframes pulseRing {
+  0%, 100% { opacity: 0.3; transform: translate(-50%, -50%) scale(1); }
+  50% { opacity: 0.8; transform: translate(-50%, -50%) scale(1.1); }
+}
+
+@keyframes chewTyping {
+  0%, 60%, 100% { opacity: 0.3; transform: translateY(0); }
+  30% { opacity: 1; transform: translateY(-3px); }
+}
+
+@property --fx-edge-angle {
+  syntax: "<angle>";
+  initial-value: 0deg;
+  inherits: false;
+}
+
+@keyframes fxEdgeRun {
+  to { --fx-edge-angle: 360deg; }
+}
+
+/* ── Mobile touch ── */
+@media (hover: none) {
+  * { -webkit-tap-highlight-color: transparent; }
+  .glass-card-interactive:hover {
+    transform: none;
+  }
+}
+
+/* ── Scrollbar ── */
+::-webkit-scrollbar { width: 6px; }
+::-webkit-scrollbar-track { background: transparent; }
+::-webkit-scrollbar-thumb { background: var(--fx-muted); border-radius: 3px; opacity: 0.4; }
+::-webkit-scrollbar-thumb:hover { background: var(--fx-caesar); }
+
+/* ── Utility animations (panel tier) ── */
+.animate-fade-in-up {
+  animation: fadeInUp var(--fx-t-panel) var(--fx-e-panel) both;
+}
+
+.animate-fade-in {
+  animation: fadeIn 400ms ease-out both;
+}
+
+.stagger-children > * {
+  animation: fadeInUp var(--fx-t-panel) var(--fx-e-panel) both;
+}
+.stagger-children > *:nth-child(1) { animation-delay: 0ms; }
+.stagger-children > *:nth-child(2) { animation-delay: 70ms; }
+.stagger-children > *:nth-child(3) { animation-delay: 140ms; }
+.stagger-children > *:nth-child(4) { animation-delay: 210ms; }
+.stagger-children > *:nth-child(5) { animation-delay: 280ms; }
+.stagger-children > *:nth-child(6) { animation-delay: 350ms; }
+
+/* Theme crossfade (scene tier / 2) */
+.fx-theme-transition,
+.fx-theme-transition * {
+  transition:
+    background-color 600ms ease,
+    background 600ms ease,
+    color 600ms ease,
+    border-color 600ms ease,
+    box-shadow 600ms ease !important;
+}
+
+/* ── Reduced motion ── */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}

@@ -1,0 +1,26 @@
+# dependencies
+/node_modules
+
+# next.js
+/.next/
+/out/
+next-env.d.ts
+
+# production
+/build
+
+# env
+.env
+.env*.local
+
+# testing
+/test-results/
+/playwright-report/
+/blob-report/
+
+# misc
+.DS_Store
+*.tsbuildinfo
+
+# self-hosted models are fetched, not committed (npm run fetch-models)
+/public/models/
